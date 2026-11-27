@@ -186,23 +186,19 @@
 				{/if}
 			</div>
 			<div class="card plan featured">
-				<h3>{c.pricing.store.name}</h3>
-				<p class="price">{c.pricing.store.price} <small>{c.pricing.store.per}</small></p>
-				{#if site.googlePlay || site.appStore}
-					<div class="stores">
-						{#if site.googlePlay}<a
-								class="button primary"
-								href={site.googlePlay}
-								rel="external">{c.pricing.store.googlePlay}</a
-							>{/if}
-						{#if site.appStore}<a
-								class="button primary"
-								href={site.appStore}
-								rel="external">{c.pricing.store.appStore}</a
-							>{/if}
-					</div>
+				<h3>{c.pricing.download.name}</h3>
+				<p class="price">
+					{c.pricing.download.price} <small>{c.pricing.download.per}</small>
+				</p>
+				<ul>
+					{#each c.pricing.download.points as point (point)}<li>{point}</li>{/each}
+				</ul>
+				{#if site.releases}
+					<a class="button primary" href={site.releases} rel="external"
+						>{c.pricing.download.action}</a
+					>
 				{:else}
-					<span class="store" aria-disabled="true">{c.pricing.store.status}</span>
+					<span class="store" aria-disabled="true">{c.pricing.download.status}</span>
 				{/if}
 			</div>
 		</div>
@@ -234,7 +230,7 @@
 			· <a href={resolve(c.path === '/' ? '/terms' : '/zh/terms')}>{c.footer.terms}</a>
 			· <a href={resolve(c.other.path)} hreflang={c.other.hreflang}>{c.other.label}</a>
 		</p>
-		<p class="quiet">© 2026 MONDAY LABS LTD</p>
+		<p class="quiet">© 2026 Shelchin</p>
 	</div>
 </footer>
 
@@ -815,12 +811,6 @@
 		gap: 8px;
 		color: var(--text-secondary);
 		font-size: 16px;
-	}
-
-	.stores {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
 	}
 
 	.plan .button,

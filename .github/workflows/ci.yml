@@ -24,8 +24,8 @@ jobs:
       - name: Test, lint and build
         working-directory: app-android
         # :core:test runs SPEC's vectors with the full 1 GiB Argon2id. Without a keystore the
-        # release APK and bundle are left unsigned.
-        run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:bundleRelease
+        # release APK is left unsigned; releases are signed and published by scripts/release.sh.
+        run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
       - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -69,30 +69,6 @@ jobs:
           path: |
             app-android/app/build/reports/androidTests/
             app-android/backgroundtest/build/reports/
-
-  ios:
-    name: iOS core and app tests
-    # Xcode 26, as the README requires.
-    runs-on: macos-26
-    # The clipboard UI tests wait out real expiries after real derivations: about an hour in all.
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Core tests, including SPEC's 1 GiB vectors
-        working-directory: app-ios/KeyperCore
-        run: swift test -c release
-      - name: Release build (memset_s linked, no test hooks)
-        working-directory: app-ios
-        run: scripts/check-release.sh
-      - name: App unit and UI tests on a simulator
-        working-directory: app-ios
-        run: |
-          simulator=$(xcrun simctl list devices available --json | python3 -c '
-          import json, sys
-          devices = json.load(sys.stdin)["devices"]
-          print(next(d["udid"] for runtime, ds in sorted(devices.items(), reverse=True) if "iOS" in runtime for d in ds if d["name"].startswith("iPhone")))')
-          xcodebuild -project Keyper.xcodeproj -scheme Keyper -destination "platform=iOS Simulator,id=$simulator" \
-            -only-testing:KeyperTests -only-testing:KeyperUITests CODE_SIGNING_ALLOWED=NO test
 
   reference:
     name: Python reference self-test

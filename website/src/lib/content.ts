@@ -1,7 +1,5 @@
 /** Everything the landing page says, in English and Chinese. Facts come from SPEC.md and the READMEs. */
 
-import { site } from './site';
-
 /** The site's two pages. */
 export type Route = '/' | '/zh';
 
@@ -58,13 +56,13 @@ export interface Content {
 			action: string;
 			guide: string;
 		};
-		store: {
+		download: {
 			name: string;
 			price: string;
 			per: string;
+			points: string[];
+			action: string;
 			status: string;
-			googlePlay: string;
-			appStore: string;
 		};
 		note: string;
 	};
@@ -80,7 +78,7 @@ export const en: Content = {
 	meta: {
 		title: 'Keyper · Recovery doesn’t have to depend on paper.',
 		description:
-			'Create a BIP39 recovery phrase from your email address and a secret sentence, on an offline phone. The same email and sentence give you the same phrase. Open source, for Android and iPhone.'
+			'Create a BIP39 recovery phrase from your email address and a secret sentence, on an offline phone. The same email and sentence give you the same phrase. Open source, for Android.'
 	},
 	nav: {
 		how: 'How to use it',
@@ -140,7 +138,7 @@ export const en: Content = {
 		steps: [
 			{
 				title: 'Take a trusted phone offline',
-				text: 'Turn on airplane mode. Turn off Wi-Fi and Bluetooth in Settings. You can use another Android phone or iPhone to create the same recovery phrase.'
+				text: 'Turn on airplane mode. Turn off Wi-Fi and Bluetooth in Settings. You can use another Android phone to create the same recovery phrase.'
 			},
 			{
 				title: 'Enter the same email and secret sentence',
@@ -190,27 +188,29 @@ export const en: Content = {
 		]
 	},
 	pricing: {
-		title: 'Pay once to skip building it yourself.',
-		lead: 'The store version saves you the work of building and installing the app. Your purchase also supports its maintenance. The source code is free. Build it yourself for the same features.',
+		title: 'Free. Download it or build it yourself.',
+		lead: 'Keyper is free and open source. Download the signed APK from GitHub, or build the same app from the source code.',
 		build: {
 			name: 'Build from source',
 			price: 'Free',
 			per: 'All features',
 			points: [
-				'Android needs the tools to build the app. For iPhone, you need a Mac, Xcode, and a way to sign the app.'
+				'You need the Android build tools. Then you install the app on your phone yourself.'
 			],
 			action: 'Read the build instructions',
 			guide: 'README.md#building-and-maintaining'
 		},
-		store: {
-			name: 'Google Play & App Store',
-			price: site.price,
-			per: 'Pay once',
-			status: 'Coming soon',
-			googlePlay: 'Google Play',
-			appStore: 'App Store'
+		download: {
+			name: 'Download the APK',
+			price: 'Free',
+			per: 'Signed release',
+			points: [
+				'Copy it to the offline phone by USB or memory card and install it there. Updates install the same way, with no network.'
+			],
+			action: 'Download from GitHub',
+			status: 'Coming soon'
 		},
-		note: 'No subscription. Buy Android and iPhone versions separately. Each store will show the price in your region.'
+		note: 'No app store, no account, no payment. Before installing, check the file’s SHA-256 against the release notes.'
 	},
 	faq: {
 		title: 'A few more questions worth asking.',
@@ -230,6 +230,10 @@ export const en: Content = {
 			{
 				q: 'Why do I need an email address?',
 				a: 'It helps give different people different results. You do not create an account or log in. Use the same email address each time. Small differences, such as a dot in the address, can change the recovery phrase.'
+			},
+			{
+				q: 'Is there an iPhone version?',
+				a: 'No. Keyper is meant for a phone that stays offline. Android can install an update from an APK file without going online. An iPhone can only get apps and updates over the network, so the offline phone would have to go online. That is why Keyper is Android only.'
 			}
 		]
 	},
@@ -249,7 +253,7 @@ export const zh: Content = {
 	meta: {
 		title: 'Keyper · 助记词，不必只靠一张纸',
 		description:
-			'用邮箱和记忆文本，在离线手机上生成 BIP39 助记词。输入相同，结果相同。了解 Keyper 怎样改变备份与恢复流程，以及需要承担的记忆责任。Android 与 iPhone，开源。'
+			'用邮箱和记忆文本，在离线手机上生成 BIP39 助记词。输入相同，结果相同。了解 Keyper 怎样改变备份与恢复流程，以及需要承担的记忆责任。Android 版，开源。'
 	},
 	nav: {
 		how: '怎么使用',
@@ -306,7 +310,7 @@ export const zh: Content = {
 		steps: [
 			{
 				title: '准备可信的离线设备',
-				text: '打开飞行模式，在设置中关闭 Wi-Fi 和蓝牙。换一台 Android 手机或 iPhone，也可以重新生成。'
+				text: '打开飞行模式，在设置中关闭 Wi-Fi 和蓝牙。换一台 Android 手机，也可以重新生成。'
 			},
 			{
 				title: '输入原来的邮箱和文本',
@@ -356,25 +360,25 @@ export const zh: Content = {
 		]
 	},
 	pricing: {
-		title: '省去编译，一次买断。',
-		lead: '商店版省去构建和安装的准备，也支持项目维护。源码免费，自行编译的版本功能相同。',
+		title: '免费。下载安装，或自己编译。',
+		lead: 'Keyper 免费开源。可以从 GitHub 下载签名的 APK，也可以从源码编译出同一个 App。',
 		build: {
 			name: '自行编译',
 			price: '免费',
 			per: '完整功能',
-			points: ['Android 需要构建环境；iPhone 需要 Mac、Xcode 和签名配置。'],
+			points: ['需要 Android 构建环境，编译后自行安装到手机。'],
 			action: '查看编译说明',
 			guide: 'README-zh.md#构建与维护'
 		},
-		store: {
-			name: 'Google Play 与 App Store',
-			price: site.price,
-			per: '一次买断',
-			status: '即将上架',
-			googlePlay: 'Google Play',
-			appStore: 'App Store'
+		download: {
+			name: '下载 APK',
+			price: '免费',
+			per: '签名版本',
+			points: ['用 USB 或存储卡拷到离线手机上安装；更新也一样，不用联网。'],
+			action: '从 GitHub 下载',
+			status: '即将发布'
 		},
-		note: '无需订阅。Android 与 iPhone 分别购买，实际价格以上架后的商店页面为准。'
+		note: '不经应用商店，无需账号，无需付费。安装前请对照发布说明核对文件的 SHA-256。'
 	},
 	faq: {
 		title: '还有几个问题值得问。',
@@ -394,6 +398,10 @@ export const zh: Content = {
 			{
 				q: '为什么需要邮箱？',
 				a: '邮箱用于区分不同用户的推导输入，不是账户，也不需要登录。但邮箱文本必须准确，某些地址的点号等字符差异会改变结果。'
+			},
+			{
+				q: '有 iPhone 版吗？',
+				a: '没有。Keyper 应该装在始终离线的手机上。Android 不联网也能用 APK 文件安装更新；iPhone 安装 App 和更新都必须联网，离线手机就得连上网络。所以 Keyper 只支持 Android。'
 			}
 		]
 	},

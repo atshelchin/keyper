@@ -20,7 +20,7 @@ The page text lives in [`src/lib/content.ts`](src/lib/content.ts) (the privacy p
 [`src/lib/legal.ts`](src/lib/legal.ts)), one object per language; a unit
 test keeps the two in step. Site settings are in [`src/lib/site.ts`](src/lib/site.ts); while
 `repository` is null, the links to the source, the protocol and the security policy are left out,
-and while `googlePlay` and `appStore` are null, the pricing card says the app is coming soon.
+and while `releases` is null, the download card says the app is coming soon.
 
 ## Check, test, build
 

@@ -93,10 +93,10 @@ def domain_id(domain: bytes) -> str:
     return f"{h[0:4]}-{h[4:8]}"
 
 
-# The official Keyper's domain ID (Domain.kt, Domain.swift).
+# The official Keyper's domain ID (Domain.kt).
 OFFICIAL_DOMAIN_ID = "A248-7EAB"
 
-# Mirrored in SPEC.md, KeyperTest.kt and the Swift core's tests.
+# Mirrored in SPEC.md and KeyperTest.kt.
 TEST_DOMAIN = bytes(range(32))
 VECTORS = [
     ("alice@example.com", "correct horse battery staple"),
@@ -165,7 +165,7 @@ def main() -> None:
         ap.error(f"{args.domain_file} must hold exactly one 64-digit hex domain constant, found {len(found)}")
     domain = bytes.fromhex(found.pop())
     if domain == TEST_DOMAIN:
-        ap.error("that is SPEC's test domain constant, not a real deployment's; pass Domain.kt or Domain.swift")
+        ap.error("that is SPEC's test domain constant, not a real deployment's; pass Domain.kt")
     official = domain_id(domain) == OFFICIAL_DOMAIN_ID
     print("domain id", domain_id(domain), "(official Keyper)" if official else "(NOT the official Keyper)", file=sys.stderr)
     # The sentence is not echoed, so it is asked twice: one typo would silently give another phrase.

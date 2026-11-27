@@ -14,7 +14,6 @@ local.properties
 *.iml
 .DS_Store
 xcuserdata/
-.swiftpm/
 captures/
 .externalNativeBuild/
 .cxx/

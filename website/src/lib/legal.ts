@@ -30,13 +30,13 @@ export const legalEn: Legal = {
 	home: '/',
 	paths: enPaths,
 	other: { label: '中文', hreflang: 'zh-Hans', paths: zhPaths },
-	intro: 'Keyper is developed by MONDAY LABS LTD, registered in England and Wales, company number 16988118. Registered office: 61 Bridge Street, Kington, HR5 3DJ, United Kingdom.',
+	intro: 'Keyper is developed and run by Shelchin, an individual developer (github.com/atshelchin).',
 	updatedLabel: 'Last updated',
-	updated: '2 November 2026',
+	updated: '27 November 2026',
 	privacy: {
 		title: 'Privacy Policy',
 		description:
-			'What the offline app does with your secrets, and what this website, app stores, and email services process.',
+			'What the offline app does with your secrets, and what this website, GitHub, and email services process.',
 		sections: [
 			{
 				heading: 'Your secrets stay in the offline app',
@@ -52,23 +52,23 @@ export const legalEn: Legal = {
 				]
 			},
 			{
-				heading: 'The website and app stores are separate',
+				heading: 'The website and GitHub are separate',
 				paragraphs: [
 					'Cloudflare hosts this website and processes IP addresses and request details. Rybbit at tj.appsdata.org counts visits. It records pages and URL parameters, referring pages, external links, browser and device details, language, screen size, and an approximate location based on the IP address. It stores a random visitor ID in browser local storage, not a cookie. Any consent required by law must be obtained separately; reading this policy is not consent.',
-					'Google or Apple handles purchases under its own privacy policy. We may receive order reports and, if you enable system diagnostics sharing, technical crash reports. This does not give us the secrets entered in the app.'
+					'GitHub hosts the source code and the app downloads, and handles those requests under its own privacy policy. GitHub shows us only how many times each file was downloaded. Nothing entered in the app reaches us.'
 				]
 			},
 			{
 				heading: 'How other personal data is used and kept',
 				paragraphs: [
 					'Website data is used to run and protect the site and understand visits. Email is used to answer your requests. Do not send wallet secrets. Where EU or UK law applies, the legal basis is our legitimate interests, steps needed for a contract, a legal duty, or consent where required, depending on the purpose.',
-					'Hosting, analytics, store, and email providers process this data. Retention depends on the service settings, the request, and legal record-keeping duties. Providers may process data outside your country; any transfer covered by EU or UK law needs a valid transfer basis and safeguards where required. Contact us for the recipients, retention details, and transfer safeguards that apply to your data.'
+					'Hosting, analytics, download, and email providers process this data. Retention depends on the service settings, the request, and legal record-keeping duties. Providers may process data outside your country; any transfer covered by EU or UK law needs a valid transfer basis and safeguards where required. Contact us for the recipients, retention details, and transfer safeguards that apply to your data.'
 				]
 			},
 			{
 				heading: 'Privacy questions',
 				paragraphs: [
-					'Where the law applies, you may request access, correction, deletion, a copy of your data, or limits on its use. You may object to processing based on legitimate interests or withdraw consent. Contact us below. You may also complain to the UK Information Commissioner’s Office or your local data protection authority. We cannot retrieve secrets from the offline app because we never receive them.',
+					'Where the law applies, you may request access, correction, deletion, a copy of your data, or limits on its use. You may object to processing based on legitimate interests or withdraw consent. Contact us below. You may also complain to your local data protection authority. We cannot retrieve secrets from the offline app because we never receive them.',
 					'Changes to this policy will be posted here with a new date. We will give any extra notice or ask for consent where the law requires it.'
 				]
 			}
@@ -101,15 +101,15 @@ export const legalEn: Legal = {
 				]
 			},
 			{
-				heading: 'Purchases',
+				heading: 'Free of charge',
 				paragraphs: [
-					'The store version is a one-time purchase. Android and iPhone versions are bought separately. Google Play or the App Store handles payments and refunds under its terms and applicable law. Apple’s standard Licensed Application End User License Agreement applies where relevant. These terms do not themselves waive any statutory cancellation right.'
+					'Keyper is free. We publish the signed APK on GitHub Releases and do not sell the app in any app store.'
 				]
 			},
 			{
 				heading: 'Applicable law and changes',
 				paragraphs: [
-					'The laws of England and Wales apply, subject to mandatory protections under applicable law, including those of your country of residence. We will post changes here and update the date. Changes do not retroactively remove rights from an earlier purchase.'
+					'Nothing in these terms takes away the mandatory protections that the law of your country of residence gives you. We will post changes here and update the date.'
 				]
 			}
 		],
@@ -122,12 +122,12 @@ export const legalZh: Legal = {
 	home: '/zh',
 	paths: zhPaths,
 	other: { label: 'English', hreflang: 'en', paths: enPaths },
-	intro: 'Keyper 由 MONDAY LABS LTD 开发。公司注册于英格兰及威尔士，注册号 16988118。注册地址：61 Bridge Street, Kington, HR5 3DJ, United Kingdom。',
+	intro: 'Keyper 由个人开发者 Shelchin 开发和运营（github.com/atshelchin）。',
 	updatedLabel: '最后更新',
-	updated: '2026 年 11 月 2 日',
+	updated: '2026 年 11 月 27 日',
 	privacy: {
 		title: '隐私政策',
-		description: '离线 App 如何处理秘密，以及官网、应用商店和邮件服务处理哪些数据。',
+		description: '离线 App 如何处理秘密，以及官网、GitHub 和邮件服务处理哪些数据。',
 		sections: [
 			{
 				heading: '秘密只在离线 App 中处理',
@@ -143,23 +143,23 @@ export const legalZh: Legal = {
 				]
 			},
 			{
-				heading: '官网和应用商店另行处理数据',
+				heading: '官网和 GitHub 另行处理数据',
 				paragraphs: [
 					'官网由 Cloudflare 托管，会处理 IP 和请求信息。tj.appsdata.org 上的 Rybbit 用于访问统计，记录页面及网址参数、来源、外部链接、浏览器及设备、语言、屏幕尺寸和 IP 推断的大致地区，并在浏览器本地存储中保存随机访客 ID，不设置 Cookie。法律要求的同意需另行取得，阅读本政策不等于同意。',
-					'Google 或 Apple 按各自隐私政策处理购买。我们可能收到订单报告，以及你允许系统共享的技术崩溃报告。这不会让我们获得 App 中的秘密。'
+					'GitHub 托管源代码和 App 下载，并按其隐私政策处理这些请求。GitHub 只让我们看到每个文件的下载次数。App 中输入的内容不会到达我们。'
 				]
 			},
 			{
 				heading: '其他个人数据的用途和保存',
 				paragraphs: [
 					'官网数据用于提供和保护网站、了解访问情况；邮件用于处理你的请求，请勿发送钱包秘密。适用欧盟或英国法律时，根据具体目的，以合法利益、合同需要、法定义务或法律要求的同意作为处理依据。',
-					'托管、统计、商店和邮件服务商会处理相关数据。保存期限取决于服务设置、请求需要及法定记录义务。服务商可能在其他国家处理数据；受欧盟或英国法律约束的传输须有有效依据，并在法律要求时提供保障措施。可联系我们了解适用的接收方、保存期限及跨境保障。'
+					'托管、统计、下载和邮件服务商会处理相关数据。保存期限取决于服务设置、请求需要及法定记录义务。服务商可能在其他国家处理数据；受欧盟或英国法律约束的传输须有有效依据，并在法律要求时提供保障措施。可联系我们了解适用的接收方、保存期限及跨境保障。'
 				]
 			},
 			{
 				heading: '隐私问题',
 				paragraphs: [
-					'在法律适用时，你可请求访问、更正、删除或取得数据副本，限制使用，反对基于合法利益的处理，或撤回同意。请通过下方邮箱联系；也可向英国 ICO 或当地数据保护机构投诉。App 的秘密从未发送给我们，因此我们无法找回。',
+					'在法律适用时，你可请求访问、更正、删除或取得数据副本，限制使用，反对基于合法利益的处理，或撤回同意。请通过下方邮箱联系；也可向当地数据保护机构投诉。App 的秘密从未发送给我们，因此我们无法找回。',
 					'政策变更会发布在这里并更新日期；法律要求时另行通知或征求同意。'
 				]
 			}
@@ -192,15 +192,15 @@ export const legalZh: Legal = {
 				]
 			},
 			{
-				heading: '购买',
+				heading: '免费',
 				paragraphs: [
-					'商店版一次买断，Android 与 iPhone 分别购买。付款及退款由 Google Play 或 App Store 按其条款和适用法律处理；适用时采用 Apple 标准的许可应用最终用户许可协议。本条款本身不构成对法定撤回权的放弃。'
+					'Keyper 免费。我们在 GitHub Releases 发布签名的 APK，不在任何应用商店出售。'
 				]
 			},
 			{
 				heading: '适用法律与变更',
 				paragraphs: [
-					'本条款适用英格兰及威尔士法律，并受适用的强制性法律保护约束，包括你居住国依法适用的保护。变更会发布在这里并更新日期，不追溯剥夺此前购买产生的权利。'
+					'本条款不影响你居住国法律给予你的强制性保护。变更会发布在这里并更新日期。'
 				]
 			}
 		],

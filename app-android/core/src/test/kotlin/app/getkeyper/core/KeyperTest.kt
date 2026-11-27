@@ -128,7 +128,7 @@ class KeyperTest {
         assertEquals(frozen, "!@#\$%^&*().,?-_+=/", Keyper.SECRET_SYMBOLS)
     }
 
-    /** The same vector as the Swift core's test (computed with Python's hmac). */
+    /** Computed with Python's hmac. */
     @Test
     fun drillFingerprintIsKeyedWithK() {
         val k = ByteArray(32) { it.toByte() }

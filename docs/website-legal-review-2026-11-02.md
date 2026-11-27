@@ -1,5 +1,7 @@
 # 官网英文与法律页面检查（2026-11-02）
 
+> 历史记录。2026-11-27 起网站和 App 的运营主体由 MONDAY LABS LTD 改为个人开发者 Shelchin（github.com/atshelchin，hi@shelchin.com），条款不再指定英格兰及威尔士法律，隐私政策不再指向英国 ICO。下文描述的是当时的公司信息。
+
 ## 本次范围与结论
 
 - 落地页英文改用常见动词、短句，统一 `secret sentence`（用户输入）与 `recovery phrase`（生成的助记词）。不改中文落地页、布局或算法。

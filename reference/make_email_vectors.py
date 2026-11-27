@@ -2,8 +2,8 @@
 """Regenerates test-vectors/email.tsv, the email rule's edge cases (SPEC §2), from keyper.py.
 
 Each row is an input, as UTF-8 hex so that spaces, tabs and full-width forms survive the file,
-the normalized email or "-" when the input is not a valid address, and a note. The Kotlin, Swift
-and Python implementations must agree on every row.
+the normalized email or "-" when the input is not a valid address, and a note. The Kotlin and
+Python implementations must agree on every row.
 
     python3 make_email_vectors.py
 """

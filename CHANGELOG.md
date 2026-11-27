@@ -18,8 +18,8 @@ First release, with protocol v1.
   lowercased, every other character kept, as the salt.
 - HMAC-SHA256 with the deployment's 32-byte domain constant, then Argon2id with 1 GiB, 128
   passes and 4 lanes; independent HMAC-derived entropy for 12 and 24 words.
-- Seven test vectors and 55 email cases (`test-vectors/email.tsv`), reproduced by both cores and
-  by the independent Python reference.
+- Seven test vectors and 55 email cases (`test-vectors/email.tsv`), reproduced by the Kotlin core
+  and by the independent Python reference.
 
 ### Android app
 
@@ -34,14 +34,14 @@ First release, with protocol v1.
   recovery drill.
 - No screenshots, nothing stored, no permissions; English and Chinese.
 
-### iOS app
+### Distribution
 
-- The same app for iPhone (iOS 17+), deriving the same phrases: a Swift core on the system's
-  CryptoKit, tested against the same fixtures and SPEC vectors as the Android core.
-- SwiftUI screen laid out like the Android app's, with UIKit for the keyboard (the same touch
-  rules), for fields with the native cursor and no system keyboard, and for the screen shield.
-- Offline gate from what iOS shows without asking anything: no network interface beyond the
-  link, cellular radio off; Bluetooth as a reminder. No Network framework, which would make
-  iPhones sold in mainland China ask to allow wireless data.
-- Screenshots, recordings and the app switcher see nothing; the copied phrase stays on the device
-  and is cleared after 60 seconds or when the phone goes online.
+- Free. A signed APK on GitHub Releases, with its SHA-256 and the signing certificate's in the
+  notes; no app store. Updates install from a file, so the offline phone never goes online.
+
+### Dropped: iOS
+
+- No iOS version. Keyper belongs on a phone that stays offline, and an iPhone cannot install an
+  update without going online: apps come from the App Store, and even one installed from a Mac
+  must be verified by Apple over the network before it opens. Android installs an APK from USB or
+  a memory card with no network. The iOS port was never released; its code is in the git history.

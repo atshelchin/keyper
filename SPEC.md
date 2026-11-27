@@ -8,8 +8,7 @@ strict on 2026-10-30, see §3.)
 Keyper turns an **email** and a **secret** (a sentence the user remembers) into a standard
 BIP39 recovery phrase. This document is normative: any implementation that follows it
 produces the same phrase for the same inputs, forever. `reference/keyper.py` is an
-independent implementation; `app-android/core` and `app-ios/KeyperCore` are the ones the Android
-and iOS apps ship.
+independent implementation; `app-android/core` is the one the Android app ships.
 
 ## 1. Inputs
 

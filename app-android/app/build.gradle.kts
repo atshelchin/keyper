@@ -37,14 +37,6 @@ android {
 
     buildFeatures { buildConfig = true }
 
-    // Both languages must be available offline. Play's language splits can omit Chinese
-    // on English devices, leaving the in-app language switch without its resources.
-    bundle {
-        language {
-            enableSplit = false
-        }
-    }
-
     signingConfigs {
         if (keystore != null) create("release") {
             storeFile = rootProject.file(keystore.getProperty("storeFile"))

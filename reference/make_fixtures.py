@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerates test-vectors/*.tsv, shared by the Android and iOS cores, from independent implementations:
+"""Regenerates test-vectors/*.tsv, which the Android core is tested against, from independent implementations:
 
   argon2id.tsv  argon2-cffi (RFC 9106 reference C code), random parameters
   bip39.tsv     Trezor's python-mnemonic test vectors (vectors.json, English)
